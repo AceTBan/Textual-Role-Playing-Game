@@ -79,8 +79,11 @@ lancer.addEventListener('click', function(){
         let nomPerso1 = document.querySelector('#nom1').value.trim() || 'Malik';
         let nomPerso2 = document.querySelector('#nom2').value.trim() || 'Valentin';
 
-        malik = new Perso(nomPerso1);
-        valentin = new Perso(nomPerso2);
+        let classePerso1 = document.querySelector('#classe1').value;
+        let classePerso2 = document.querySelector('#classe2').value;
+
+        malik = new Perso(nomPerso1, classePerso1);
+        valentin = new Perso(nomPerso2, classePerso2);
         
         tourDeCombat = 0;
         coupsCritiquesTotaux = 0;

@@ -7,6 +7,16 @@ class Perso {
         this.puissance = Math.round(Math.random() * 3 + 1);
         this.niveau = 1; // Niveau de départ
         this.xp = 0;     // Expérience de départ
+        // Application des bonus selon la classe choisie
+        if (this.classe === 'Guerrier') {
+            this.sante += 8; // Plus résistant
+        } else if (this.classe === 'Mage') {
+            this.puissance += 2; // Frappe plus fort
+        } else if (this.classe === 'Voleur') {
+            this.chanceCritique = 0.35; // 35% de chance de coup critique
+        }
+
+        this.initialSante = this.sante;
     }
 
     // Méthode pour gagner de l'XP et monter de niveau

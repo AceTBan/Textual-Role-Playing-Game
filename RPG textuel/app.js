@@ -16,24 +16,29 @@ document.addEventListener('DOMContentLoaded', function() {
         totalParties = 0,
         victoiresGlobales = {};
 
-    auto.addEventListener('click', function() {
-        if (timerAuto) {
-            clearInterval(timerAuto);
-            timerAuto = null;
-            auto.textContent = 'Auto-Combat';
-        } else {
-            auto.textContent = 'Pause Auto';
-            timerAuto = setInterval(() => {
-                if (!attaque.disabled) {
-                    attaque.click();
-                } else {
-                    clearInterval(timerAuto);
-                    timerAuto = null;
-                    auto.textContent = 'Auto-Combat';
-                    auto.disabled = true;
-                }
-            }, 500);
-        }
+    let vitesseSelect = document.querySelector('#vitesse');
+    
+        auto.addEventListener('click', function() {
+            if (timerAuto) {
+                clearInterval(timerAuto);
+                timerAuto = null;
+                auto.textContent = 'Auto-Combat';
+            } else {
+                auto.textContent = 'Pause Auto';
+                // Récupération dynamique du délai choisi en millisecondes
+                let delai = parseInt(vitesseSelect.value, 10) || 500;
+
+                timerAuto = setInterval(() => {
+                    if (!attaque.disabled) {
+                        attaque.click();
+                    } else {
+                        clearInterval(timerAuto);
+                        timerAuto = null;
+                        auto.textContent = 'Auto-Combat';
+                        auto.disabled = true;
+                    }
+                }, delai);
+            }
 
     let copier = document.querySelector('#copier');
 

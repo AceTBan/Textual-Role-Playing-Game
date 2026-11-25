@@ -14,7 +14,20 @@ document.addEventListener('DOMContentLoaded', function() {
         timerAuto = null,
         historiqueCombats = [],
         totalParties = 0,
-        victoiresGlobales = {};
+        victoiresGlobales = {},
+        let inverser = document.querySelector('#inverser');
+
+    inverser.addEventListener('click', function() {
+        let inputNom1 = document.querySelector('#nom1');
+        let inputNom2 = document.querySelector('#nom2');
+        let selectClasse1 = document.querySelector('#classe1');
+        let selectClasse2 = document.querySelector('#classe2');
+
+        // Échange des noms via déstructuration JS
+        [inputNom1.value, inputNom2.value] = [inputNom2.value, inputNom1.value];
+        // Échange des classes
+        [selectClasse1.value, selectClasse2.value] = [selectClasse2.value, selectClasse1.value];
+    });
 
     let vitesseSelect = document.querySelector('#vitesse');
     

@@ -30,6 +30,26 @@ let inverser = document.querySelector('#inverser');
         [selectClasse1.value, selectClasse2.value] = [selectClasse2.value, selectClasse1.value];
     });        
 
+let aleatoire = document.querySelector('#aleatoire');
+    const nomsEpiques = ['Arthur', 'Merlin', 'Lancelot', 'Ragnar', 'Valkyrie', 'Zelda', 'Ganon', 'Kratos', 'Geralt', 'Ciri', 'Gandalf', 'Aragorn'];
+    const classesDispo = ['Guerrier', 'Mage', 'Voleur'];
+
+    aleatoire.addEventListener('click', function() {
+        // Tirage de deux noms différents
+        let index1 = Math.floor(Math.random() * nomsEpiques.length);
+        let index2 = Math.floor(Math.random() * nomsEpiques.length);
+        while (index2 === index1) {
+            index2 = Math.floor(Math.random() * nomsEpiques.length);
+        }
+
+        document.querySelector('#nom1').value = nomsEpiques[index1];
+        document.querySelector('#nom2').value = nomsEpiques[index2];
+
+        // Tirage aléatoire des classes
+        document.querySelector('#classe1').value = classesDispo[Math.floor(Math.random() * classesDispo.length)];
+        document.querySelector('#classe2').value = classesDispo[Math.floor(Math.random() * classesDispo.length)];
+    });
+
     let vitesseSelect = document.querySelector('#vitesse');
     
         auto.addEventListener('click', function() {
